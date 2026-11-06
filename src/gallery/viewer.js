@@ -18,6 +18,7 @@ export class Viewer {
     this.seq = 0;
     const el = this.el = {};
     el.title = h('h2', { class: 'gg-vtitle' });
+    el.pos = h('span', { class: 'gg-vpos' });
     el.canvas = h('div', { class: 'gg-vcanvas' });
     el.loading = h('div', { class: 'gg-vloading', 'data-i18n': 'v.loading', hidden: true });
     el.layer = h('input', { type: 'range', min: 1, max: 1, value: 1, class: 'gg-vlayer', oninput: () => this.applyLayers() });
@@ -45,9 +46,12 @@ export class Viewer {
       h('details', { class: 'gg-vsettings' }, el.settingsHead, el.settingsFilter, el.settings));
     el.box = h('div', { class: 'gg-viewer', role: 'dialog', 'aria-modal': 'true', hidden: true, tabindex: -1, onkeydown: (e) => this.key(e) },
       h('header', { class: 'gg-vhead' },
-        h('button', { class: 'gg-btn gg-icon', 'data-i18n-title': 'v.prev', onclick: () => this.step(-1) }, '◀'),
+        // ◀ и ▶ рядом, между ними «3 из 17» (Алексей 06.11: ▶ в правом углу не находилась).
+        h('div', { class: 'gg-vnav' },
+          h('button', { class: 'gg-btn gg-icon gg-vprev', 'data-i18n-title': 'v.prev', onclick: () => this.step(-1) }, '◀'),
+          el.pos,
+          h('button', { class: 'gg-btn gg-icon gg-vnext', 'data-i18n-title': 'v.next', onclick: () => this.step(1) }, '▶')),
         el.title,
-        h('button', { class: 'gg-btn gg-icon', 'data-i18n-title': 'v.next', onclick: () => this.step(1) }, '▶'),
         h('button', { class: 'gg-btn', 'data-i18n': 'v.reset', onclick: () => this.stage && this.stage.resetView() }),
         h('button', { class: 'gg-btn gg-close', 'data-i18n-title': 'v.close', 'data-i18n-aria': 'v.close', onclick: () => this.close() }, '✕')),
       h('div', { class: 'gg-vbody' },
@@ -143,6 +147,8 @@ export class Viewer {
     const it = this.item;
     if (!it) return;
     this.el.title.textContent = it.name;
+    const at = this.list.findIndex((x) => x.path === it.path);
+    this.el.pos.textContent = at >= 0 && this.list.length > 1 ? t('v.pos', { n: at + 1, m: this.list.length }) : '';
     this.el.title.title = it.rel || it.name;
     const merged = Object.assign({}, it, { info: this.info() });
     this.el.info.textContent = '';
@@ -185,7 +191,9 @@ export class Viewer {
 
   step(d) {
     const next = this.stepFn(d);
-    if (next) { this.view = null; this.model = null; this.open(next, this.list); }
+    // Старая модель убирается сразу: пока новый файл разбирается, на экране не должно быть чужой модели
+    // (Алексей 06.11: «стрелочка ничего не делает, только названия меняет»).
+    if (next) { this.view = null; this.model = null; if (this.stage) this.stage.clear(); this.el.legend.textContent = ''; this.open(next, this.list); }
   }
 
   key(e) {

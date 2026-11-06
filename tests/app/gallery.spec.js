@@ -29,7 +29,8 @@ test('a folder becomes tiles: every file has info, readable ones have a 3D pictu
     expect(st.webgl).toBe(true);
     await expect(win.locator('.gg-card')).toHaveCount(17);
     await expect(win.locator('.gg-card.gg-error')).toHaveCount(2);
-    const orca = win.locator(`.gg-card[data-path="${path.join(dir, 'orca.gcode')}"]`);
+    // путь Windows в CSS-строке: обратный слэш - экранирование, удваиваем (иначе плитка «не найдена»)
+    const orca = win.locator(`.gg-card[data-path="${path.join(dir, 'orca.gcode').replace(/\\/g, '\\\\')}"]`);
     await expect(orca.locator('.gg-line[data-key="time"] dd')).toHaveText('1 ч 2 мин');
     await expect(orca.locator('.gg-line[data-key="filament"] dd')).toContainText('PLA');
     await expect(orca.locator('.gg-line[data-key="dims"] dd')).toContainText('влезает на стол');

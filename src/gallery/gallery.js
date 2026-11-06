@@ -7,6 +7,7 @@
 // по видимым плиткам (src/gallery/queue.js).
 import { t, plural, setLang } from './i18n.js';
 import { h, applyTexts } from './dom.js';
+import { wireAll } from './dropdown.js';
 import { filterItems, sortItems, facets, activeCount, EMPTY, inputToDate, dateToInput } from './filter.js';
 import { cardLines } from './format.js';
 import { PreviewQueue } from './queue.js';
@@ -47,6 +48,7 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
   el.stripBtn = h('button', { class: 'gg-btn gg-seg', 'data-i18n': 'top.strip', onclick: () => setView('strip') });
   el.size = h('input', { type: 'range', min: 140, max: 420, step: 10, class: 'gg-size', 'data-i18n-title': 'top.size', oninput: () => { setSetting({ tileSize: Number(el.size.value) }); applySize(); } });
   el.status = h('span', { class: 'gg-status', role: 'status' });
+  el.prog = h('span', { class: 'gg-progress', hidden: true, 'aria-hidden': 'true' }, h('i'));
   el.bar = h('div', { class: 'gg-bar' },
     h('div', { class: 'gg-group' }, el.folderBtn, el.folderName, h('label', { class: 'gg-check' }, el.sub, h('span', { 'data-i18n': 'top.sub' }))),
     h('div', { class: 'gg-group gg-grow' }, el.search),
@@ -64,20 +66,25 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
     h('div', { class: 'gg-strip-nav' }, h('button', { class: 'gg-btn gg-icon', 'data-i18n-title': 'v.prev', onclick: () => step(-1) }, '◀'), el.strip, h('button', { class: 'gg-btn gg-icon', 'data-i18n-title': 'v.next', onclick: () => step(1) }, '▶')));
   el.empty = h('div', { class: 'gg-empty' });
   el.body = h('div', { class: 'gg-body' }, el.grid, el.stripView, el.empty);
-  root.append(el.bar, el.filters, el.body, h('div', { class: 'gg-foot' }, el.status));
+  root.append(el.bar, el.filters, el.body, h('div', { class: 'gg-foot' }, el.status, el.prog));
   const viewer = new Viewer(root, { host, getSettings: () => S.settings, setSetting, getMarks: () => S.marks, onMark: (p, m) => markChanged(p, m), step: (d) => step(d, true), print: (it) => printer.open(it) });
   const printer = new PrintDialog(root, { host, getSettings: () => S.settings, setSetting });
 
   // ------------------------------------------------------------ очередь превью
-  const queue = new PreviewQueue({ limit: 2, run: (p) => loadPreview(p), onDone: () => status() });
+  // Сколько файлов разбирается разом: как работников в главном процессе (min(4, ядра - 1)), было 2 (06.11: папка
+  // из 1624 файлов шла часами).
+  const queue = new PreviewQueue({ limit: Math.max(2, Math.min(4, (navigator.hardwareConcurrency || 4) - 1)), run: (p) => loadPreview(p), onDone: () => status() });
 
   async function loadPreview(p) {
     if (!S.byPath.has(p)) return;
+    const busy = S.byPath.get(p);
+    if (busy.card) busy.card.classList.add('gg-busy');   // «Считаю 3D…» - только у тех, что разбираются сейчас
     let r, err = null;
     try { r = await host.preview(p, { view: true }); } catch (e) { err = e; }
     // Пока ждали, папку могли открыть заново или файл поменялся: плитка - та, что сейчас в ленте (B1).
     const it = S.byPath.get(p);
     if (!it) return;
+    if (it.card) it.card.classList.remove('gg-busy');
     if (err) { it.info = { error: err.code || 'error' }; S.errors++; updateCard(it); return; }
     it.info = r.info;
     it.thumb = r.thumb || it.thumb;
@@ -120,7 +127,8 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
       h('span', { class: 'gg-kind' }),
       h('button', { class: 'gg-fav', 'data-i18n-title': 'card.fav', onclick: (e) => { e.stopPropagation(); toggleFav(it); } }, '★'),
       h('span', { class: 'gg-done' }, '✓'),
-      h('div', { class: 'gg-wait', 'data-i18n': 'card.loading' }));
+      // Остальные - «В очереди»: раньше все плитки писали «Считаю 3D…» и казалось, что они зависли (06.11).
+      h('div', { class: 'gg-wait' }, h('span', { class: 'gg-wq', 'data-i18n': 'card.queued' }), h('span', { class: 'gg-wb', 'data-i18n': 'card.loading' })));
     pic.addEventListener('mouseenter', () => hover(it, pic));
     pic.addEventListener('mouseleave', () => { if (live && live.host === pic) live.detach(); });
     const cap = h('div', { class: 'gg-cap' }, h('div', { class: 'gg-name' }), h('dl', { class: 'gg-lines' }));
@@ -416,8 +424,13 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
     if (S.scanning) parts.push(t('status.scanning'));
     else if (S.folder) parts.push(t('status.files', { n: S.items.length, files: plural(S.items.length, 'files') }));
     if (S.skipped) parts.push(t('status.skipped', { n: S.skipped }));
-    if (left) parts.push(t('status.queue', { n: left }));
+    const done = S.items.length - left;
+    if (left) parts.push(t('status.progress', { done, n: S.items.length }));
     el.status.textContent = parts.join(' · ');
+    if (el.prog) {
+      el.prog.hidden = !left;
+      el.prog.firstChild.style.width = (S.items.length ? (100 * done / S.items.length).toFixed(1) : 0) + '%';
+    }
   }
 
   function setSetting(patch) {
@@ -438,6 +451,7 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
   // ------------------------------------------------------------ старт
   setLang(S.settings.lang || 'ru');
   applyTexts(root);
+  wireAll(root);
   applySize();
   setView(S.settings.view === 'strip' ? 'strip' : 'grid');
   renderFilters();
@@ -450,7 +464,8 @@ export function createGallery(root, host, { settings: initial = {}, onSettings =
     /** Для тестов окна: что сейчас показано. */
     state: () => ({ folder: S.folder, items: S.items.length, shown: S.shown.map((it) => it.path), ready: S.items.filter((it) => it.info).length,
       pics: S.items.filter((it) => it.pic).length, shots: S.shots, queue: queue.pending.size + queue.active.size, view: S.settings.view, selected: S.selected,
-      viewer: viewer.isOpen(), live: !!(live && live.active), webgl: !!snap, stripModel: !!(stripStage && stripStage.model) }),
+      viewer: viewer.isOpen(), live: !!(live && live.active), webgl: !!snap, stripModel: !!(stripStage && stripStage.model),
+      viewerModel: !!(viewer.stage && viewer.stage.model), busy: [...queue.active], limit: queue.limit }),
     select,
     open: (p) => { const it = S.byPath.get(p); if (it) viewer.open(it, S.shown); },
     // Как вкладка: всё, что лента завела, уходит вместе с ней - WebGL, подписки, таймеры, очередь (R6).

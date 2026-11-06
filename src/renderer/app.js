@@ -2,6 +2,7 @@
 import { createGallery } from '../gallery/gallery.js';
 import { t, setLang } from '../gallery/i18n.js';
 import { applyTexts } from '../gallery/dom.js';
+import { wireAll } from '../gallery/dropdown.js';
 
 const $ = (s) => document.querySelector(s);
 const host = window.galleryHost;
@@ -9,6 +10,9 @@ const THEMES = ['dark', 'light', 'formal', 'night', 'warm'];
 let settings = {};
 let gallery = null;
 let ready = false;
+
+// Свои выпадающие меню во всём окне, и в настройках тоже (06.11).
+wireAll(document.body);
 
 function applyTheme(theme) {
   if (theme && theme !== 'dark') document.documentElement.dataset.theme = theme;

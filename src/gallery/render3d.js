@@ -186,6 +186,9 @@ export class LiveTile {
         this.model.setLayers(0, Math.min(n - 1, Math.floor(p * n)));
       }
       this.renderer.render(this.scene, this.camera);
+      // Картинка плитки прячется только когда живой кадр уже нарисован: холст прозрачный, и неподвижный
+      // снимок под ним просвечивал - две модели одна на другой (Алексей 06.11 «налезает»).
+      if (this.host && !this.host.classList.contains('gg-live-on')) this.host.classList.add('gg-live-on');
       this.raf = requestAnimationFrame(loop);
     };
     this.raf = requestAnimationFrame(loop);
@@ -198,6 +201,7 @@ export class LiveTile {
     this.raf = 0;
     if (this.canvas.parentNode) this.canvas.parentNode.removeChild(this.canvas);
     if (this.model) { this.scene.remove(this.model.root); this.model.dispose(); this.model = null; }
+    if (this.host) this.host.classList.remove('gg-live-on');
     this.host = null;
   }
 
