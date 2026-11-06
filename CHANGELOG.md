@@ -4,6 +4,9 @@
 
 First version of the gallery.
 
+- Windows: favorites, tags and notes stay visible after a restart (they were stored under lower-case paths
+  and the window looked them up by the real path). G-code and model files are kept byte for byte by git.
+
 - A folder (with subfolders) as a grid of tiles or a strip; 3D toolpath previews from one angle, the picture
   from the file while the 3D is built; a live 3D view under the mouse.
 - Print time, filament (grams, meters, cost by the spool price), filament type and temperatures, nozzle, layer
