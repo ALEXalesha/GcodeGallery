@@ -1,0 +1,8 @@
+# G-code и модели git не меняет: слайсер и принтер видят файл байт в байт (на Windows autocrlf портил эталоны тестов)
+* text=auto eol=lf
+*.gcode -text
+*.bgcode binary
+*.3mf binary
+*.stl binary
+*.png binary
+*.ico binary

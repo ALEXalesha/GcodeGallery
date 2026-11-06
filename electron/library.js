@@ -96,7 +96,7 @@ class Library {
     const list = await scanFolder(this.folder, { recursive });
     this.files = new Map(list.map((f) => [f.path, f]));
     this.watcher = watchFolder(this.folder, { recursive, initial: list, pollMs: this.pollMs, debounceMs: this.debounceMs, onChange: (d) => this._changed(d) });
-    return { folder: this.folder, items: list.map((f) => this._item(f)), marks: this.marks.all() };
+    return { folder: this.folder, items: list.map((f) => this._item(f)), marks: this.marks.forPaths(list.map((f) => f.path)) };
   }
 
   _changed(d) {

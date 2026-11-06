@@ -63,6 +63,14 @@ class Marks {
 
   all() { return Object.fromEntries(this.map); }
 
+  /** Отметки для списка файлов под их настоящими путями. На Windows ключи хранятся в нижнем
+   *  регистре, а окно ищет по пути файла как есть - без этого после перезапуска отметки пропадали. */
+  forPaths(paths) {
+    const out = {};
+    for (const p of paths) { const m = this.get(p); if (m) out[p] = m; }
+    return out;
+  }
+
   /** Все метки по алфавиту - для фильтра. */
   tags() {
     const set = new Map();

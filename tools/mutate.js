@@ -38,6 +38,7 @@ const MUTANTS = [
   { name: 'cache: old parser version used', file: 'src/core/cache.js', from: 'j.version !== this.version ||', to: '', test: T('library') },
   { name: 'scan: hidden folders walked', file: 'src/core/scan.js', from: "if (e.name.startsWith('.')) continue;", to: '', test: T('library') },
   { name: 'scan: changed date not a change', file: 'src/core/scan.js', from: 'o.size !== f.size || o.mtimeMs !== f.mtimeMs', to: 'o.size !== f.size', test: T('library') },
+  { name: 'marks: lower-case keys back to the window (Windows)', file: 'src/core/marks.js', from: 'const m = this.get(p); if (m) out[p] = m;', to: 'const m = this.get(p); if (m) out[p.toLowerCase()] = m;', test: T('library') },
   { name: 'marks: duplicate tags kept', file: 'src/core/marks.js', from: 'if (!v || seen.has(low)) continue;', to: 'if (!v) continue;', test: T('library') },
   { name: 'settings: any printer address accepted', file: 'src/core/settings.js', from: "return /^[A-Za-z0-9.-]{1,253}(:\\d{1,5})?$/.test(v) &&", to: 'return true ||', test: T('library') },
   { name: 'library: file outside the folder served', file: 'electron/library.js', from: "if (!f) throw Object.assign(new Error('not in the folder'), { code: 'unknown-file' });", to: 'if (!f) return { path: path.resolve(String(p || \'\')), size: 0, mtimeMs: 0, name: \'x\' };', test: T('main-library') },

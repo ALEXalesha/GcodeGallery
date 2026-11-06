@@ -282,3 +282,24 @@ test('item: file errors are reported, not thrown; detail mode carries all settin
   assert.ok(bare.info.timeSec > 0);
   assert.strictEqual(bare.info.layers, 1);
 });
+
+test('law (Windows, found on the PC 06.11): marks come back keyed by the real file path, whatever the letter case', () => {
+  const real = Object.getOwnPropertyDescriptor(process, 'platform');
+  Object.defineProperty(process, 'platform', { value: 'win32' });
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'gg-mk-'));
+  try {
+    const file = path.join(dir, 'marks.json');
+    const paths = [path.resolve('/Prints/Cube.gcode'), path.resolve('/Prints/sub/Benchy FINAL.gcode')];
+    const m = new Marks(file);
+    m.set(paths[0], { favorite: true });
+    m.set(paths[1], { tags: ['PLA'] });
+    const again = new Marks(file);
+    const out = again.forPaths(paths.concat([path.resolve('/Prints/none.gcode')]));
+    assert.deepStrictEqual(Object.keys(out).sort(), paths.slice().sort(), 'keys are the paths the window looks up');
+    assert.strictEqual(out[paths[0]].favorite, true);
+    assert.deepStrictEqual(out[paths[1]].tags, ['PLA']);
+  } finally {
+    Object.defineProperty(process, 'platform', real);
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
