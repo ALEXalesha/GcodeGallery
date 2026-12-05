@@ -3,11 +3,11 @@
   "productName": "GcodeGallery",
   "version": "0.1.0",
   "description": "A folder of G-code files as a gallery of 3D toolpath previews with print time, filament, printer and size",
-  "author": "ALEXalesha",
+  "author": "MechtaFork",
   "license": "MIT",
   "private": true,
   "main": "electron/main.js",
-  "homepage": "https://github.com/ALEXalesha/GcodeGallery",
+  "homepage": "https://github.com/MechtaFork/GcodeGallery",
   "scripts": {
     "start": "electron .",
     "test": "node --test --test-concurrency=1 \"tests/core/*.test.js\"",
@@ -34,7 +34,7 @@
   "build": {
     "appId": "com.alexalesha.gcodegallery",
     "productName": "GcodeGallery",
-    "copyright": "Copyright (c) 2026 ALEXalesha",
+    "copyright": "Copyright (c) 2026 MechtaFork",
     "directories": {
       "output": "dist"
     },

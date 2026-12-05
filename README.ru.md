@@ -7,7 +7,7 @@
 
 [English](README.md)
 
-[![Status](https://img.shields.io/badge/status-0.1.0_not_released-orange)](CHANGELOG.md) [![CI](https://github.com/ALEXalesha/GcodeGallery/actions/workflows/ci.yml/badge.svg)](https://github.com/ALEXalesha/GcodeGallery/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript) [![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/) [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-0.1.0_not_released-orange)](CHANGELOG.md) [![CI](https://github.com/MechtaFork/GcodeGallery/actions/workflows/ci.yml/badge.svg)](https://github.com/MechtaFork/GcodeGallery/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript) [![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/) [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -31,7 +31,7 @@
 - **Открыть крупно:** большое 3D с ползунком слоёв (и «только этот слой»), цвет по типу линий (стенки, заполнение,
   поддержки, мосты…) или цветом пластика, легенда с долей времени каждого типа, все настройки из файла.
 - **На принтер** (Elegoo Centauri Carbon по сети, SDCP, тот же код, что в
-  [Slicer CC](https://github.com/ALEXalesha/Slicer)): только загрузить или загрузить и печатать.
+  [Slicer CC](https://github.com/MechtaFork/Slicer)): только загрузить или загрузить и печатать.
   **Печать начинается только после кнопки «Печатать» в системном окне подтверждения** (Enter - это «Отмена»):
   только тогда главный процесс выдаёт одноразовый жетон на этот файл, код окна программы нажать её не может.
 - **Форматы:** `.gcode` (OrcaSlicer, Elegoo Slicer, Slicer CC, PrusaSlicer, Bambu Studio, Cura), `.gcode.3mf`

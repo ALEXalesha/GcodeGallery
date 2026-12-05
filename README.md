@@ -7,7 +7,7 @@ printer and size under each one. Find the part you need in seconds, or just look
 
 [Русский](README.ru.md)
 
-[![Status](https://img.shields.io/badge/status-0.1.0_not_released-orange)](CHANGELOG.md) [![CI](https://github.com/ALEXalesha/GcodeGallery/actions/workflows/ci.yml/badge.svg)](https://github.com/ALEXalesha/GcodeGallery/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript) [![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/) [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
+[![Status](https://img.shields.io/badge/status-0.1.0_not_released-orange)](CHANGELOG.md) [![CI](https://github.com/MechtaFork/GcodeGallery/actions/workflows/ci.yml/badge.svg)](https://github.com/MechtaFork/GcodeGallery/actions/workflows/ci.yml) [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE) [![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)](https://developer.mozilla.org/docs/Web/JavaScript) [![Electron](https://img.shields.io/badge/Electron-47848F?logo=electron&logoColor=white)](https://www.electronjs.org/) [![Three.js](https://img.shields.io/badge/Three.js-000000?logo=threedotjs&logoColor=white)](https://threejs.org/) [![Built with Claude Code](https://img.shields.io/badge/Built_with-Claude_Code-D97757?logo=claude&logoColor=white)](https://claude.com/claude-code)
 
 </div>
 
@@ -32,7 +32,7 @@ Code, tests and docs were written by Claude (Anthropic) in Claude Code; ideas, r
   supports, bridges...) or in the filament color, a legend with a share of time per type, and every setting
   stored in the file.
 - **Send to the printer** (Elegoo Centauri Carbon over the network, SDCP, the same code as in
-  [Slicer CC](https://github.com/ALEXalesha/Slicer)): upload only, or upload and print. **Printing starts only
+  [Slicer CC](https://github.com/MechtaFork/Slicer)): upload only, or upload and print. **Printing starts only
   after you press "Print" in the system confirmation window** (Enter means "Cancel"); only then does the main
   process give a one-time token for that file - code in the window cannot press it.
 - **Formats:** `.gcode` (OrcaSlicer, Elegoo Slicer, Slicer CC, PrusaSlicer, Bambu Studio, Cura), `.gcode.3mf`
